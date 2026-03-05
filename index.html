@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Riseen 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:Poppins;
+height:100vh;
+overflow:hidden;
+}
+
+/* waves */
+
+.wave1,.wave2,.wave3{
+position:fixed;
+bottom:0;
+left:0;
+width:200%;
+height:140px;
+background:url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg"><path d="M0 40 C150 80 350 0 600 40 C850 80 1050 0 1200 40 L1200 120 L0 120 Z" fill="%23a8d8ff"/></svg>');
+opacity:.6;
+}
+
+.wave1{animation:wave 12s linear infinite}
+.wave2{animation:wave 18s linear infinite;opacity:.4}
+.wave3{animation:wave 25s linear infinite;opacity:.25}
+
+@keyframes wave{
+0%{transform:translateX(0)}
+100%{transform:translateX(-600px)}
+}
+
+/* loading */
+
+#loading{
+position:absolute;
+width:100%;
+height:100vh;
+background:linear-gradient(135deg,#ffd6ec,#f4e1ff);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+#loading h1{
+font-family:Great Vibes;
+font-size:70px;
+color:#ff2e93;
+}
+
+/* LOVE TIMER */
+
+#loveTimer{
+margin-top:15px;
+font-size:18px;
+font-weight:600;
+color:#ff2e93;
+background:white;
+padding:10px 20px;
+border-radius:25px;
+box-shadow:0 0 15px #ffb3ec;
+}
+
+.loading-text{
+margin-top:10px;
+max-width:520px;
+line-height:1.7;
+}
+
+.start-btn{
+margin-top:25px;
+padding:12px 28px;
+border:none;
+border-radius:30px;
+background:#ff4da6;
+color:white;
+font-size:16px;
+cursor:pointer;
+opacity:0;
+transition:opacity 2s;
+}
+
+/* pages */
+
+.page{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+padding:40px 25px;
+display:none;
+flex-direction:column;
+align-items:center;
+overflow:auto;
+opacity:0;
+transition:opacity .8s;
+}
+
+.page.active{
+display:flex;
+opacity:1;
+}
+
+.page9{
+background:linear-gradient(135deg,#d8c6ff,#efe6ff);
+}
+
+.header{
+font-family:Great Vibes;
+font-size:44px;
+margin-bottom:25px;
+color:#ff2e93;
+}
+
+.text{
+max-width:900px;
+line-height:1.9;
+background:white;
+padding:35px;
+border-radius:20px;
+box-shadow:
+0 0 20px #ffb3ec,
+0 0 40px #ffd6ff;
+position:relative;
+}
+
+.text::before{
+content:"🐷";
+position:absolute;
+top:-12px;
+left:-12px;
+font-size:22px;
+}
+
+.text::after{
+content:"🐶";
+position:absolute;
+bottom:-12px;
+right:-12px;
+font-size:22px;
+}
+
+.next{
+margin-top:30px;
+padding:12px 30px;
+border:none;
+border-radius:30px;
+background:#ff4da6;
+color:white;
+font-size:16px;
+cursor:pointer;
+opacity:0;
+transition:opacity 1s;
+}
+
+.next.show{opacity:1}
+
+/* floating emojis */
+
+.float{
+position:fixed;
+top:-20px;
+font-size:22px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh)}
+100%{transform:translateY(110vh)}
+}
+
+/* ring */
+
+.ring{
+font-size:90px;
+animation:ringpop 1.5s ease forwards;
+}
+
+@keyframes ringpop{
+0%{transform:scale(.2);opacity:0}
+100%{transform:scale(1);opacity:1}
+}
+
+/* fireworks */
+
+.firework{
+position:fixed;
+font-size:26px;
+animation:boom 1.2s forwards;
+}
+
+@keyframes boom{
+0%{transform:scale(.2);opacity:1}
+100%{transform:scale(2);opacity:0}
+}
+
+/* proposal buttons */
+
+.proposal-buttons{
+margin-top:40px;
+display:none;
+gap:15px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.proposal-buttons button{
+padding:12px 26px;
+border:none;
+border-radius:30px;
+background:#ff4da6;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+/* hearts */
+
+.heart{
+position:fixed;
+font-size:24px;
+animation:heartBoom 1.5s forwards;
+}
+
+@keyframes heartBoom{
+0%{transform:scale(.2);opacity:1}
+100%{transform:scale(2);opacity:0}
+}
+
+.final{
+font-size:22px;
+line-height:1.9;
+text-align:center;
+max-width:800px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wave1"></div>
+<div class="wave2"></div>
+<div class="wave3"></div>
+
+<div id="loading">
+
+<h1>Riseen 💖</h1>
+
+<div id="loveTimer"></div>
+
+<div class="loading-text" id="loadingText"></div>
+
+<button class="start-btn" id="startBtn" onclick="startStory()">Start</button>
+
+</div>
+
+<!-- pages -->
+
+<div class="page" id="p1">
+<div class="header">Distance Can't Stop Love</div>
+<div class="text" id="t1"></div>
+<button class="next" id="b1" onclick="nextPage(1)">Next</button>
+</div>
+
+<div class="page" id="p2">
+<div class="header">Missing Your Calm</div>
+<div class="text" id="t2"></div>
+<button class="next" id="b2" onclick="nextPage(2)">Next</button>
+</div>
+
+<div class="page" id="p3">
+<div class="header">My Deepest Sorry</div>
+<div class="text" id="t3"></div>
+<button class="next" id="b3" onclick="nextPage(3)">Next</button>
+</div>
+
+<div class="page" id="p4">
+<div class="header">You're Already Enough</div>
+<div class="text" id="t4"></div>
+<button class="next" id="b4" onclick="nextPage(4)">Next</button>
+</div>
+
+<div class="page" id="p5">
+<div class="header">9 Months Memories</div>
+<div class="text" id="t5"></div>
+<button class="next" id="b5" onclick="nextPage(5)">Next</button>
+</div>
+
+<div class="page" id="p6">
+<div class="header">Real Love Wins</div>
+<div class="text" id="t6"></div>
+<button class="next" id="b6" onclick="nextPage(6)">Next</button>
+</div>
+
+<div class="page" id="p7">
+<div class="header">Growing Together</div>
+<div class="text" id="t7"></div>
+<button class="next" id="b7" onclick="nextPage(7)">Next</button>
+</div>
+
+<div class="page" id="p8">
+<div class="header">Forever</div>
+<div class="text" id="t8"></div>
+<button class="next" id="b8" onclick="showProposal()">Next</button>
+</div>
+
+<div class="page page9" id="p9">
+
+<div class="ring">💍</div>
+
+<div class="final">
+
+Rishitha…  
+Life lo happiest moments anni nuvvu unna moments nuvu bava ani pilichina prathisari world motham stuck ayinattu vuntundhi.  
+
+Distance unna… fights unna… misunderstandings unna…  
+Na heart lo matram okate undi adhi *Nuvvey* calls lo nuvu navvuthuntey edho teliyani happinsess ni cute cute thitlu ni bujji hands ni chala miss avuthunna.  
+
+Na life story lo next chapter nenu okkadiga rayali anukovatledhu.  
+
+**Nuvvu naa pakkana untu aa story ni kalisi rayadaniki ready unnav anukuntunna** 💖
+
+</div>
+
+<div class="proposal-buttons" id="proposalButtons">
+
+<button onclick="heartExplosion()">YES ❤️</button>
+<button onclick="alert('Think again 😜')">NO</button>
+<button onclick="heartExplosion()">FOREVER 💍</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* LOVE TIMER */
+
+const startDate=new Date("2024-05-17T00:00:00")
+
+function updateLoveTimer(){
+
+const now=new Date()
+
+let diff=now-startDate
+
+let seconds=Math.floor(diff/1000)
+let minutes=Math.floor(seconds/60)
+let hours=Math.floor(minutes/60)
+let days=Math.floor(hours/24)
+let years=Math.floor(days/365)
+
+days%=365
+hours%=24
+minutes%=60
+seconds%=60
+
+document.getElementById("loveTimer").innerHTML=
+`❤️ Our Journey Time ❤️ <br>
+${years} Years • ${days} Days • ${hours} Hours • ${minutes} Minutes • ${seconds} Seconds`
+
+}
+
+setInterval(updateLoveTimer,1000)
+updateLoveTimer()
+
+/* loading typewriter */
+
+const loadText="Every story has a beginning… but some stories feel like they were always meant to happen. This journey is about memories, distance, mistakes and love."
+
+let li=0
+
+function loadType(){
+
+if(li<loadText.length){
+document.getElementById("loadingText").innerHTML+=loadText.charAt(li)
+li++
+setTimeout(loadType,45)
+}else{
+document.getElementById("startBtn").style.opacity=1
+}
+
+}
+
+loadType()
+
+/* paragraphs */
+
+const paragraphs=[
+
+"Rishitha… Dooram mana madhya undi ani prathi roju gurthosthundi. Call lo navvutunnappudu kuda, line cut ayyaka vacche aa silence lo aa dooram inkonchem pedda ga anipisthundi. Rojulu gadusthunnayi… kani ninnu chudakunda gadichina prathi roju konchem incomplete gaane untundi. Nuvvu daggara lekapoyina, na alochanalo matram eppudu daggare untav.",
+
+"Ninnu miss avvadam antey hugs kosam kadhu… kisses kosam kuda kadhu. Pakkana unte vacche aa calm kosam miss avthunna. Edho chinna matter cheppadaniki kuda phone theeyyakunda pakkane matladagalige aa comfort kosam miss avthunna. Cheyyi pattukoni silent ga nadavadam… pinky finger tho connect ayye aa chinna moment kosam miss avthunna.",
+
+"Rishitha… okka vishayam nenu heart nundi cheppali. Long back nenu kopam lo abusive words use chesi ninnu thittanu. Appudu aa moment lo nenu cheppina maatlu entha hurt chestayo nenu aalochinchaledu. Kani ippudu aa moment gurinchi alochinchina prathi sari naaku chala regret feel avthundi. Nuvvu deserve chesindi respect, love and care… kani nenu aa moment lo alanti maatlu cheppadam nijanga tappu. Daaniki nenu nijamga sorry. Ninnu hurt chesina aa maatlu marchipovalani korukuntunna… kani aa mistake nenu life lo marchiponu, endukante adhi nannu better person ga marchesthundi.",
+
+"Results gurinchi tension padatam natural. Kani result ante okka paper meeda number matrame… nee value kaadhu. Nuvvu prepare ayina dedication, late nights, silent efforts — avi evaru measure cheyyaleru. Nuvvu already strong. Already capable. Already enough.",
+
+"Manam last meet ayyi ippatiki 9 months avuthundi. Time fast ga velthundi ani antaru… kani konni memories matram heart lo slow ga nilchestayi. Cheyyi pattukoni aa silent connection feel ayina moments… pinky finger tho connect ayina aa chinna promise feeling… waist grab chesi light ga hug cheskunnappudu vacche aa safety… aa moments gurinchi alochinchinappudu na heart lo inka warm ga anipisthundi ee gap lo kuda chala days lonely ga feel ayyina days vunnay nuvu hostel ki velthunav ani antey ney nyt antha edicha nenu ala ee 9 months asalu ela vunnano nakey telidam ledhu.",
+
+"Prathi relationship lo konni misunderstandings untayi. Mana madhya jarige godavalu third person kosam jaragadam correct kaadhu. Mana bond ni vere vallatho compare cheyyadam kuda avasaram ledu evaro kosam manam godava padithey bagodhu and inkosari godava jarigithey vidipovadaniki kadhu kalisi vundadaniki chedham ee Naveen Naidu neetho vunna lekunna ni manchi kosam eh korukuntadu eppudu...",
+
+"Premistunnanu ani cheppadam easy. Kani ninnu ela premistunnano ardham chesukovadam naku ippudey start ayindi. Perfect ga love cheyyadam naku teliyakapovachu… kani ninnu lose avvakudadhu ani matram chala clear ga telusu and na jeevitham lo inkoka ammai tho vundadam ayithey jaragadhu nuvu vunnantha kalam adhi promise cheyagalanu nenu.",
+
+"Rishitha nenu andhari laga ah chandhamama ni thiskostha ninnu puvvulo petti chuskunta ani mathram cheppanu naatho vunna everday neeku neeku oka energy booster ga vunta nee badhalo thodu ga vunta nuvu low ga feel ayina days lo ni kosam stand thiskoni nilabadatha naaku evaru leru anukoku ni kosam eppudu nenu vunta mana journey lo naatho patu vunta ani every up and down lo naatho nadustha ani promise chey sweety."
+
+]
+
+function startStory(){
+document.getElementById("loading").style.display="none"
+showPage(1)
+}
+
+function showPage(n){
+const page=document.getElementById("p"+n)
+page.classList.add("active")
+typeWriter("t"+n,"b"+n,paragraphs[n-1])
+}
+
+function nextPage(n){
+document.getElementById("p"+n).classList.remove("active")
+setTimeout(()=>{showPage(n+1)},500)
+}
+
+function typeWriter(textId,btnId,text){
+
+const el=document.getElementById(textId)
+const btn=document.getElementById(btnId)
+
+let i=0
+
+function type(){
+
+if(i<text.length){
+el.innerHTML+=text.charAt(i)
+i++
+setTimeout(type,55)
+}else{
+btn.classList.add("show")
+}
+
+}
+
+type()
+
+}
+
+setInterval(()=>{
+
+const e=document.createElement("div")
+e.className="float"
+e.innerHTML=Math.random()>0.5?"🐷":"🐶"
+e.style.left=Math.random()*100+"vw"
+e.style.animationDuration=(Math.random()*5+5)+"s"
+
+document.body.appendChild(e)
+
+setTimeout(()=>e.remove(),8000)
+
+},700)
+
+/* fireworks + proposal */
+
+function showProposal(){
+
+document.getElementById("p8").classList.remove("active")
+document.getElementById("p9").classList.add("active")
+
+for(let i=0;i<15;i++){
+
+const f=document.createElement("div")
+f.className="firework"
+f.innerHTML="✨"
+
+f.style.left=Math.random()*100+"vw"
+f.style.top=Math.random()*80+"vh"
+
+document.body.appendChild(f)
+
+setTimeout(()=>f.remove(),1200)
+
+}
+
+setTimeout(()=>{
+document.getElementById("proposalButtons").style.display="flex"
+},2000)
+
+}
+
+/* heart explosion */
+
+function heartExplosion(){
+
+for(let i=0;i<40;i++){
+
+const heart=document.createElement("div")
+heart.className="heart"
+heart.innerHTML="❤️"
+
+heart.style.left=Math.random()*100+"vw"
+heart.style.top=Math.random()*80+"vh"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>heart.remove(),1500)
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
